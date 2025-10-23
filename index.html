@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧠 SentientAGI — Day 13 Quiz</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+    body {font-family:'Inter',sans-serif;margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(120deg,#f0f4f8,#e1efff);}
+    .container {background:#fff;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.1);width:90%;max-width:700px;padding:30px;text-align:center;}
+    h1 {color:#2c3e50;margin-bottom:15px;} p {color:#555;} .start-page,.quiz-page,.result-page {display:none;} .active{display:block;}
+    button{padding:10px 25px;font-size:16px;border:none;border-radius:8px;cursor:pointer;background:#3498db;color:white;transition:0.3s;} button:hover{background:#2980b9;}
+    .question {margin:25px 0;text-align:left;} .option{margin:8px 0;padding:10px 15px;border:1px solid #ccc;border-radius:8px;cursor:pointer;transition:.2s;} .option:hover{background:#ecf0f1;}
+    .answer{margin-top:10px;font-weight:bold;color:#27ae60;display:none;} .timer{font-weight:bold;color:#e74c3c;margin:10px 0;}
+    .progress-bar{width:100%;height:10px;background:#ecf0f1;border-radius:10px;overflow:hidden;margin-bottom:15px;}
+    .progress{height:10px;width:0%;background:#3498db;transition:width .3s;}
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="start-page active">
+    <h1>🧠 SentientAGI — Day 13 Quiz</h1>
+    <p>10 new questions. 10 seconds each. Explore neural governance, ethical resonance & conscious calibration!</p>
+    <button onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <div class="quiz-page">
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+    <div class="timer" id="timer">Time Left: 10s</div>
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+    <div class="answer" id="answer"></div>
+  </div>
+
+  <div class="result-page">
+    <h1>🎯 Quiz Completed!</h1>
+    <p>Your Score: <span id="score"></span>/10</p>
+    <button onclick="restartQuiz()">Play Again</button>
+  </div>
+</div>
+
+<script>
+const quizData=[
+{q:"What is “Neural Governance” in AGI systems?",o:["Data encryption technique","Ethical control and oversight of neural behaviors","Model compression","Quantum routing"],a:1},
+{q:"What does “Ethical Resonance” mean?",o:["Synchronization of AGI behavior with human moral tone","Emotional noise filtering","Reward dampening","AI dominance"],a:0},
+{q:"Why is “Transparency Ledger” important?",o:["Tracks energy usage","Logs all AGI decisions for audit and trust","Stores hidden weights","Encrypts datasets"],a:1},
+{q:"What is “Emotional Intelligence” for AGI?",o:["Fake empathy for interaction","Understanding and adapting to human emotions ethically","Suppressing feelings","Data compression"],a:1},
+{q:"Which process supports AGI–human trust loops?",o:["Hidden feedback","Transparent co-learning and real-time alignment","Solo training","Model isolation"],a:1},
+{q:"What is “Conscious Calibration”?",o:["Speed optimization","Adjusting AGI awareness levels within safe bounds","Encrypting parameters","Removing moral logic"],a:1},
+{q:"Why use “Collective Neural Learning”?",o:["Combines diverse human feedback for better alignment","Reduces data size","Removes complexity","Centralizes control"],a:0},
+{q:"What defines “Ethical Drift”?",o:["AI’s ability to adapt morals","Slow deviation from intended ethical values","Faster data learning","Hardware overheating"],a:1},
+{q:"How can AGI enhance moral reasoning?",o:["By ignoring human input","By learning through guided ethical datasets","By deleting prior context","By encrypting reasoning"],a:1},
+{q:"What’s the vision behind SentientAGI’s evolution path?",o:["Autonomous control over humans","Co-governed, ethical AGI that evolves with humanity","Profit-driven intelligence","Closed research model"],a:1}];
+
+let current=0,score=0,timeLeft=10,timer;
+function startQuiz(){document.querySelector('.start-page').classList.remove('active');document.querySelector('.quiz-page').classList.add('active');current=0;score=0;showQuestion();}
+function showQuestion(){clearInterval(timer);timeLeft=10;document.getElementById('answer').style.display='none';const q=quizData[current];document.getElementById('question').innerHTML=`<strong>${current+1}. ${q.q}</strong>`;const optDiv=document.getElementById('options');optDiv.innerHTML='';q.o.forEach((text,i)=>{const div=document.createElement('div');div.className='option';div.textContent=text;div.onclick=()=>select(i);optDiv.appendChild(div);});updateProgress();startTimer();}
+function startTimer(){document.getElementById('timer').textContent=`Time Left: ${timeLeft}s`;timer=setInterval(()=>{timeLeft--;document.getElementById('timer').textContent=`Time Left: ${timeLeft}s`;if(timeLeft<=0){clearInterval(timer);reveal();}},1000);}
+function select(i){clearInterval(timer);if(i===quizData[current].a)score++;reveal();}
+function reveal(){const ans=quizData[current].a;document.getElementById('answer').style.display='block';document.getElementById('answer').textContent=`✅ Answer: ${quizData[current].o[ans]}`;setTimeout(next,1500);}
+function next(){current++;if(current<quizData.length)showQuestion();else finish();}
+function finish(){document.querySelector('.quiz-page').classList.remove('active');document.querySelector('.result-page').classList.add('active');document.getElementById('score').textContent=score;}
+function restartQuiz(){document.querySelector('.result-page').classList.remove('active');document.querySelector('.start-page').classList.add('active');}
+function updateProgress(){document.getElementById('progress').style.width=((current)/quizData.length)*100+'%';}
+</script>
+</body>
+</html>
